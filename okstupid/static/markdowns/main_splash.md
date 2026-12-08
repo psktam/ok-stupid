@@ -31,6 +31,7 @@ schoolers, which, uh, I can tell you about.
 ## Things I Like
 
 - [Freddily Beddily](cat)
+- [EVIL TOM](tom)
 - Video James (although I don't play so many games anymore as
   I used to)
 - cars (current money pits: 2018 Volvo S60, 2007 Porsche

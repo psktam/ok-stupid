@@ -15,10 +15,10 @@
 
 <body>
 
-<h1>Click for Freddi Images</h1>
+  <h1>Click for {{catName | safe }} Images</h1>
 <h2>Also highly recommend playing the music at the bottom of the page while browsing photos</h2>
 
-<div id="cat-content" class="cat-content" onclick="pickNewImage('freddi', 'cat-content')">
+  <div id="cat-content" class="cat-content" onclick="pickNewImage('{{catName | safe }}', 'cat-content')">
 </div>
 <script src="/static/scripts/cat_picker.js"></script>
 
@@ -35,5 +35,5 @@
     ></div>
 </div>
 
-<script>pickNewImage("freddi", "cat-content");</script>
+  <script>pickNewImage("{{catName | safe}}", "cat-content");</script>
 </body>

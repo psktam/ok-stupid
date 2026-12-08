@@ -17,7 +17,7 @@ from . import blog
 from . import login as app_login
 from .dank_memes import MEMES
 from . import resources
-from .isd_apps import isds_to_districts, districts_to_isds
+# from .isd_apps import isds_to_districts, districts_to_isds
 
 
 flask_app = Flask(__name__)
@@ -29,15 +29,15 @@ flask_app.secret_key = "super secret string"
 login_manager = app_login.get_login_manager()
 login_manager.init_app(flask_app)
 
-app = DispatcherMiddleware(
-    flask_app,
-    {
-        "/isds-to-districts": isds_to_districts.app.server,
-        "/districts-to-isds": districts_to_isds.app.server,
-    },
-)
-isds_to_districts.initialize()
-districts_to_isds.initialize()
+# app = DispatcherMiddleware(
+#     flask_app,
+#     {
+#         "/isds-to-districts": isds_to_districts.app.server,
+#         "/districts-to-isds": districts_to_isds.app.server,
+#     },
+# )
+# isds_to_districts.initialize()
+# districts_to_isds.initialize()
 
 
 @flask_app.route("/")
@@ -106,12 +106,37 @@ def cat():
     )
 
 
+@flask_app.route("/tom")
+def tom():
+    with open("okstupid/static/markdowns/tom.md", "r") as fh:
+        html = markdown.markdown(fh.read())
+
+    return render_template(
+        "main.html",
+        title="EVIL TOM",
+        mkd_text=html,
+        music_id=resources.TRACKS["DOOM"],
+    )
+
+
 @flask_app.route("/cat/freddi")
 def freddi():
     """
     Serve random images of Freddi
     """
-    return render_template("cat.html", music_id=resources.TRACKS["mr rogers theme"])
+    return render_template(
+        "cat.html", catName="freddi", music_id=resources.TRACKS["mr rogers theme"]
+    )
+
+
+@flask_app.route("/cat/tommi")
+def tommi():
+    """
+    Serve random images of EVIL
+    """
+    return render_template(
+        "cat.html", catName="tommi", music_id=resources.TRACKS["DOOM"]
+    )
 
 
 @flask_app.route("/blog/admin")
@@ -142,6 +167,29 @@ def get_new_freddi_image():
     img_to_return = all_images[random.randint(0, len(all_images) - 1)]
     img_spec = img_to_captions.get(
         img_to_return, {"path": img_to_return, "caption": "Freddi luvs u"}
+    )
+
+    return json.dumps(img_spec)
+
+
+@flask_app.route("/cat/tommi/new_image")
+def get_new_tommi_image():
+    """
+    API endpoint to get random images of EVIL TOM
+    """
+    filepath_base = "okstupid/static/tommi-images/"
+    all_images = [
+        fname for fname in os.listdir(filepath_base) if not fname.endswith(".yml")
+    ]
+
+    with open("okstupid/static/tommi-images/captions.yml", "r") as fh:
+        captions = yaml.load(fh, yaml.SafeLoader)
+
+    img_to_captions = {img_spec["path"]: img_spec for img_spec in captions}
+    img_to_return = all_images[random.randint(0, len(all_images) - 1)]
+    img_spec = img_to_captions.get(
+        img_to_return,
+        {"path": img_to_return, "caption": "Tommi HATES U; GIVE ME MONEY"},
     )
 
     return json.dumps(img_spec)
