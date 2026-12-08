@@ -87,3 +87,5 @@ Oh well, at least I get to regain some justice by picking
 him up and blowing raspberries on his belly, which he
 hates. I love him so much. I hate him. I love him. I
 hate him. I love him.
+
+[click here to get random photos of Tommi](cat/tommi)
